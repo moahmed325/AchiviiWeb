@@ -125,6 +125,9 @@ describe('journeyAdapter', () => {
   });
 
   describe('R2 & OD-7: Phase Count Flexibility (2, 3, and 4 Phases)', () => {
+    // A fixed day in week 4 of baseGoal (starts 2026-09-01), so these tests don't depend on the real date.
+    const PHASE_TEST_TODAY = '2026-09-24';
+
     it('supports v2 goals with 2 phases (e.g. 6 weeks + 6 weeks)', () => {
       const roadmap2Phases: GoalRoadmap = {
         finalGoal: 'Sub-50 10K',
@@ -150,7 +153,7 @@ describe('journeyAdapter', () => {
         currentWeek: 4,
       };
 
-      const result = toJourneyData(goal);
+      const result = toJourneyData(goal, PHASE_TEST_TODAY);
       expect(result).not.toBeNull();
       expect(result?.phases).toHaveLength(2);
       expect(result?.phases[0].id).toBe('p1');
@@ -195,7 +198,7 @@ describe('journeyAdapter', () => {
         currentWeek: 6,
       };
 
-      const result = toJourneyData(goal);
+      const result = toJourneyData(goal, PHASE_TEST_TODAY);
       expect(result?.phases).toHaveLength(3);
       expect(result?.phases[0].status).toBe('completed');
       expect(result?.phases[1].status).toBe('active');
@@ -231,7 +234,7 @@ describe('journeyAdapter', () => {
         currentWeek: 11,
       };
 
-      const result = toJourneyData(goal);
+      const result = toJourneyData(goal, PHASE_TEST_TODAY);
       expect(result?.phases).toHaveLength(4);
       expect(result?.phases[0].status).toBe('completed');
       expect(result?.phases[1].status).toBe('completed');
