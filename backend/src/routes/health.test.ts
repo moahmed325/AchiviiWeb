@@ -9,6 +9,8 @@ vi.mock('../lib/prisma.js', () => ({ prisma: { $queryRaw: queryRaw } }));
 
 const { healthRouter } = await import('./health.js');
 
+type HealthBody = { status: string; database?: string; ms?: number; timestamp: string };
+
 let server: Server;
 let baseUrl: string;
 
@@ -36,7 +38,7 @@ describe('GET /api/health', () => {
   it('answers ok without touching the database', async () => {
     const res = await fetch(`${baseUrl}/api/health`);
     expect(res.status).toBe(200);
-    expect((await res.json()).status).toBe('ok');
+    expect(((await res.json()) as HealthBody).status).toBe('ok');
     expect(queryRaw).not.toHaveBeenCalled();
   });
 });
@@ -46,7 +48,7 @@ describe('GET /api/health/db', () => {
     queryRaw.mockResolvedValue([{ '?column?': 1 }]);
     const res = await fetch(`${baseUrl}/api/health/db`);
     expect(res.status).toBe(200);
-    const body = await res.json();
+    const body = (await res.json()) as HealthBody;
     expect(body).toMatchObject({ status: 'ok', database: 'up' });
     expect(typeof body.ms).toBe('number');
     expect(queryRaw).toHaveBeenCalledTimes(1);
@@ -56,7 +58,7 @@ describe('GET /api/health/db', () => {
     queryRaw.mockRejectedValue(new Error("Can't reach database server at db.example:5432"));
     const res = await fetch(`${baseUrl}/api/health/db`);
     expect(res.status).toBe(503);
-    const body = await res.json();
+    const body = (await res.json()) as HealthBody;
     expect(body).toMatchObject({ status: 'error', database: 'down' });
     expect(JSON.stringify(body)).not.toContain('db.example');
   });
