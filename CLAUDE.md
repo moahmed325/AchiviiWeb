@@ -66,7 +66,7 @@ Playwright runs with one worker on purpose (parallel workers stall the Vite dev 
 
 ## Backend architecture
 
-`src/index.ts` mounts `/api/health`, `/api/auth`, `/api/goal`, `/api/billing`, `/api/reminders`, `/api/coach`. The Lemon Squeezy webhook (`/api/billing/webhook`) is mounted **before** `express.json()` with `express.raw()` so its signature can be verified against the raw body; keep that order.
+`src/index.ts` mounts `/api/health`, `/api/auth`, `/api/goal`, `/api/billing`, `/api/reminders`, `/api/coach`. The Lemon Squeezy webhook (`/api/billing/webhook`) is mounted **before** `express.json()` with `express.raw()` so its signature can be verified against the raw body; keep that order. `GET /api/health/db` runs one `SELECT 1` (503 if the database is down); the keep-warm ping (`.github/workflows/keep-warm.yml`, or an outside monitor) calls it so neither Render nor Supabase goes idle. Render's own health check stays on `/api/health`, which never touches the database.
 
 Every request gets an id (`lib/requestContext.ts`, header `X-Request-Id`), and every log line inside a request starts with `[req <id>]`. Routes may throw the typed errors in `lib/httpErrors.ts` (`ValidationError`, `UnauthorizedError`, `PolicyError`, `ExternalServiceError`); `errorHandler`, mounted last, answers them and any unhandled error (a 500 with the request id) (B-105). Stored JSON is read through one checked reader per field in `lib/planV2.ts` (`readRoutine`, `routineRecord`, `readStoredRoadmap`, `startingPointValue`) and `parseStoredSteps` in `lib/carryForward.ts` (B-103).
 
