@@ -58,7 +58,12 @@ export const Pricing: React.FC = () => (
             </ul>
           </div>
           {'href' in plan.cta ? (
-            <Button variant={plan.featured ? 'gold' : 'secondary'} href={plan.cta.href} className="mt-8 self-start">
+            <Button
+              variant={plan.featured ? 'gold' : 'secondary'}
+              href={plan.cta.href}
+              data-start-goal={plan.cta.href === '#top' ? '' : undefined}
+              className="mt-8 self-start"
+            >
               {plan.cta.label}
             </Button>
           ) : (

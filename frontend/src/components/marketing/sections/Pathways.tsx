@@ -24,7 +24,7 @@ const OwnGoal: React.FC = () => (
         with one step a day sized to your time and a weekly review that keeps it on track.
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-        <Button size="lg" variant="gold" withArrow href="#top" className="self-start">
+        <Button size="lg" variant="gold" withArrow href="#top" data-start-goal="" className="self-start">
           Type my goal
         </Button>
         <p className="text-small text-text-secondary">30 days free, then $9 a month</p>

@@ -13,6 +13,8 @@ interface GoalStartFormProps {
   submitLabel?: string;
   showExamples?: boolean;
   autoFocus?: boolean;
+  /** Lets a link elsewhere on the page find the field to focus it (the landing page's Start buttons). */
+  inputId?: string;
   className?: string;
 }
 
@@ -28,6 +30,7 @@ export const GoalStartForm: React.FC<GoalStartFormProps> = ({
   submitLabel = 'Start',
   showExamples = true,
   autoFocus = false,
+  inputId,
   className,
 }) => {
   const [goal, setGoal] = useState(initialGoal);
@@ -40,6 +43,7 @@ export const GoalStartForm: React.FC<GoalStartFormProps> = ({
     <div className={cx('flex flex-col gap-5', className)}>
       <form onSubmit={submit} className="flex flex-col gap-3 sm:flex-row">
         <Input
+          id={inputId}
           aria-label={label}
           value={goal}
           onChange={(e) => setGoal(e.target.value)}

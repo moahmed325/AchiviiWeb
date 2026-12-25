@@ -83,7 +83,7 @@ export const MarketingNav: React.FC<{ apiOffline: boolean }> = ({ apiOffline }) 
           <Button variant="quiet" to="/login" className="px-3 sm:px-4">
             Sign in
           </Button>
-          <Button variant="gold" href="#top" className="px-4 sm:px-5">
+          <Button variant="gold" href="#top" data-start-goal="" className="px-4 sm:px-5">
             Start
           </Button>
         </div>
